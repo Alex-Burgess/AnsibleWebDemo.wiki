@@ -1,4 +1,3 @@
-## Cloudformation Stack
 1. Upload CloudCormation template to repo bucket (replace bucket with own bucket):
       ```
       $ cd AnsibleHelloWorld/cloudformation

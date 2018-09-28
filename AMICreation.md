@@ -1,3 +1,6 @@
+## Automated AMI Creation:
+TODO ITEM.
+
 ## Helpful commands for creating an AMI:
 Useful link: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html
 

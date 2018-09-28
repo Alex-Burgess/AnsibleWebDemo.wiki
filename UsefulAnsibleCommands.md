@@ -1,8 +1,8 @@
 
 ### Build whole Environment
-      ```
-      $ ansible-playbook -i inventories/testing/IT_hosts main.yml
-      ```
+```
+$ ansible-playbook -i inventories/testing/IT_hosts main.yml
+```
 
 ### Via sudo
       ```

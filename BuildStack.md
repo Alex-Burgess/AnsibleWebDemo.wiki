@@ -1,3 +1,5 @@
+The cloudformation stack templates the building of the environment(s).  It allows for the POC environment to be torn down and rebuilt as required.  
+
 1. Upload CloudCormation template to repo bucket (replace bucket with own bucket):
       ```
       $ cd AnsibleHelloWorld/cloudformation

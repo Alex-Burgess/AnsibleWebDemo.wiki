@@ -25,17 +25,17 @@ Useful link: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami
       ```
       $ aws ec2 describe-instances --query 'Reservations[*].Instances[*].{InstanceID:InstanceId,ImageId:ImageId,Tags:Tags,State:State}' --filter "Name=tag:Name,Values=AMI Work"
       ```
-1. Create instance (For Ansible Controller):
+1. Create image (For Ansible Controller):
       ```
       $ aws ec2 create-image --instance-id i-xxxxxxxxxxxxxxxxx --name "ansiblecontroller-1.0.1" --description "Control instance AMI for Ansible Hello World application"
       $ aws ec2 create-tags --resources ami-xxxxxxxxxxxxxxxxx --tags Key=Name,Value=AnsibleController Key=Application,Value=AnsibleHelloWorld Key=Version,Value=1.0.1 Key=Environment,Value=Test
       ```
-1. Create instance (For Webserver):
+1. Create image (For Webserver):
       ```
       $ aws ec2 create-image --instance-id i-xxxxxxxxxxxxxxxxx --name "helloworldwebserver-1.0.1" --description "Webserver instance AMI for Ansible Hello World application"
       $ aws ec2 create-tags --resources ami-xxxxxxxxxxxxxxxxx --tags Key=Name,Value=HelloWorldWebserver Key=Application,Value=AnsibleHelloWorld Key=Version,Value=1.0.1 Key=Environment,Value=Test
       ```
 1. Cleaning up old AMIs:
       ```
-      aws ec2 deregister-image --image-id
+      aws ec2 deregister-image --image-id ami-xxxxxxxxxxxxxxxxx
       ```

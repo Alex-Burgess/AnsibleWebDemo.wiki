@@ -7,7 +7,7 @@
 1. Basic test of configured servers: (Note put key in ansible user on AC, so can ssh and scp as ansible user.)
       ```
       $ ssh ansible@<ip>
-      $ sudo su - ansible
+      $ sudo -i -u ansible
       $ ssh-agent bash
       $ ssh-add ~/.ssh/ansible
       $ cd /app/ansible/AnsibleHelloWorld

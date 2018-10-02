@@ -10,12 +10,14 @@ The cloudformation stack templates the building of the environment(s).  It allow
       $ aws cloudformation create-stack \
        --stack-name ansiblehelloworld \
        --template-url https://s3.amazonaws.com/alex-demo-files/cf-templates/ansible-hello-world/main.template \
-       --parameters file://main_params.json
+       --parameters file://main_params.json \
+       --capabilities CAPABILITY_NAMED_IAM
       ```
 1. Update stack:
       ```
       $ aws cloudformation update-stack \
        --stack-name ansiblehelloworld \
        --template-url https://s3.amazonaws.com/alex-demo-files/cf-templates/ansible-hello-world/main.template \
-       --parameters file://main_params.json
+       --parameters file://main_params.json \
+       --capabilities CAPABILITY_NAMED_IAM
       ```      

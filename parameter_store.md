@@ -24,6 +24,9 @@ How to add a key to the parameter store:
     $ aws ssm get-parameter --name "/Ansible/HelloWorld/test/private_key" --with-decryption
     ```
 1. Delete the key:
+    ```
+    rm -Rf /tmp/ansible
+    ```
 
 ## Automated Key Creation
 In reality we have to manage 3 keys (test, staging, prod) and so creating and managing keys could become a repetitive process.  There are also security considerations, e.g. preventing the production key from ever being exposed (more thought).

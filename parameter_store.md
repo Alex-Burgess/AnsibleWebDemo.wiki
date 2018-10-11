@@ -6,13 +6,7 @@ How to add a key to the parameter store:
 1. Create the key:
     ```
     $ mkdir /tmp/ansible
-    $ ssh-keygen
-    Generating public/private rsa key pair.
-    Enter file in which to save the key (/Users/myuser/.ssh/id_rsa): /tmp/ansible/ansible_test
-    Enter passphrase (empty for no passphrase):
-    Enter same passphrase again:
-    Your identification has been saved in /tmp/ansible/ansible_test.
-    Your public key has been saved in /tmp/ansible/ansible_test.pub.
+    $ ssh-keygen -f /tmp/ansible/ansible_test -C ansible_test -b 2048 -t rsa -q -N ""
     ```
 1. Add a the key to the parameter store:
     ```
@@ -26,6 +20,26 @@ How to add a key to the parameter store:
 1. Delete the key:
     ```
     rm -Rf /tmp/ansible
+    ```
+
+## Full environment creation:
+1. Create all keys:
+    ```
+    $ mkdir /tmp/ansible
+    $ ssh-keygen -f /tmp/ansible/ansible_test -C ansible_test -b 2048 -t rsa -q -N ""
+    $ ssh-keygen -f /tmp/ansible/ansible_staging -C ansible_staging -b 2048 -t rsa -q -N ""
+    $ ssh-keygen -f /tmp/ansible/ansible_prod -C ansible_prod -b 2048 -t rsa -q -N ""
+    ```
+1. Add all keys to the Parameter store (use overwrite if updating keys):
+    ```
+    $ aws ssm put-parameter --name "/Ansible/HelloWorld/test/private_key" --value "`cat /tmp/ansible/ansible_test`" --type SecureString --overwrite
+    $ aws ssm put-parameter --name "/Ansible/HelloWorld/test/public_key" --value "`cat /tmp/ansible/ansible_test.pub`" --type SecureString --overwrite
+
+    $ aws ssm put-parameter --name "/Ansible/HelloWorld/staging/private_key" --value "`cat /tmp/ansible/ansible_staging`" --type SecureString --overwrite
+    $ aws ssm put-parameter --name "/Ansible/HelloWorld/staging/public_key" --value "`cat /tmp/ansible/ansible_staging.pub`" --type SecureString --overwrite
+
+    $ aws ssm put-parameter --name "/Ansible/HelloWorld/prod/private_key" --value "`cat /tmp/ansible/ansible_prod`" --type SecureString --overwrite
+    $ aws ssm put-parameter --name "/Ansible/HelloWorld/prod/public_key" --value "`cat /tmp/ansible/ansible_prod.pub`" --type SecureString --overwrite
     ```
 1. Repeat for all environments, i.e. staging and prod.  The end result is as follows:
     ```

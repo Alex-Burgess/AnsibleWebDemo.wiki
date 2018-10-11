@@ -21,3 +21,15 @@ The cloudformation stack templates the building of the environment(s).  It allow
        --parameters file://main_params.json \
        --capabilities CAPABILITY_NAMED_IAM
       ```      
+
+## Build an environment stack for testing:
+```
+$ aws cloudformation create-stack --stack-name testAcStack \
+ --template-body file://environment.template \
+ --parameters ParameterKey=InstanceKeyName,ParameterValue=AlexMain \
+  ParameterKey=InstanceProfileName,ParameterValue=DescribeEC2TagsInstanceProfile \
+  ParameterKey=ImageID,ParameterValue=ami-xxxxxx \
+  ParameterKey=SecurityGroupIDs,ParameterValue="sg-xxxxxx " \
+  ParameterKey=SubnetIDs,ParameterValue="subnet-xxxxxx\,subnet-xxxxxx\,subnet-xxxxxx" \
+  ParameterKey=AppName,ParameterValue=TestAnsibleController
+```

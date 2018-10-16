@@ -1,7 +1,14 @@
 The ansible setup requires the creation and distribution of keys to enable ssh between hosts.
 
+## Automated Key Creation
+In reality we have to manage 3 keys (test, staging, prod) and so creating and managing keys could become a repetitive process.  There are also security considerations, e.g. preventing the production key from ever being exposed (more thought).
+
+Bash script?
+Cloudformation stack?
+Build machine?
+
 ## Key Creation - Manual steps
-How to add a key to the parameter store:
+How to add a key to the parameter store (user must have IAM permissions for ssm command execution):
 
 1. Create the key:
     ```
@@ -54,11 +61,37 @@ How to add a key to the parameter store:
     ]
     ```
 
-## Automated Key Creation
-In reality we have to manage 3 keys (test, staging, prod) and so creating and managing keys could become a repetitive process.  There are also security considerations, e.g. preventing the production key from ever being exposed (more thought).
-
-Bash script?
-Cloudformation stack?
-Build machine?
-
 ## IAM Policy for EC2 to get parameters
+Role:
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+       {
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "ec2.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+       }
+    ]
+}
+```
+
+Policy:
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": [
+              "ssm:Describe*",
+              "ssm:Get*",
+              "ssm:List*"
+            ],
+            "Effect": "Allow",
+            "Resource": "*"
+        }
+    ]
+}
+```

@@ -13,7 +13,7 @@ With the goals in mind, the core design concepts are the following:
 1. *Access control:* The expectation is to review the use of Ansible Tower to provide control over playbook and command execution in staging/production environments.
 
 ## Build steps
-1. Add keys to parameter store - [steps]()
-1. Create cloudformation stack that builds vpc, sgs, iam, autoscaling groups to manage ec2 for ansible controllers and webservers.
-1. Deploy ansible environment
-1. Operate webserver environment
+1. Add keys to parameter store - [steps](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/AddKeysToParameterStore)
+1. Create cloudformation stack that builds vpc, sgs, iam and instances for ansible controllers and webservers - [Build Stack](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/BuildStack)
+1. Deploy ansible environment - [Deploy](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/AnsibleEnvironmentSetup)
+1. Operate webserver environment - [Operate](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/UsefulAnsibleCommands)

@@ -14,7 +14,7 @@ The cloudformation stack templates the building of the environment(s).  It allow
 1. Create stack:
       ```
       $ aws cloudformation create-stack \
-       --stack-name ansiblehelloworld \
+       --stack-name demowebfarmA \
        --template-url https://s3.amazonaws.com/alex-demo-files/cf-templates/ansible-hello-world/main.template \
        --parameters file://main_params.json \
        --capabilities CAPABILITY_NAMED_IAM
@@ -24,7 +24,7 @@ The cloudformation stack templates the building of the environment(s).  It allow
 To update the stack:
 ```
 $ aws cloudformation update-stack \
- --stack-name ansiblehelloworld \
+ --stack-name demowebfarmA \
  --template-url https://s3.amazonaws.com/alex-demo-files/cf-templates/ansible-hello-world/main.template \
  --parameters file://main_params.json \
  --capabilities CAPABILITY_NAMED_IAM
@@ -35,7 +35,7 @@ Note, the stack builds instances using instance userdata and metadata.  If you a
 ## Delete Stack
 To delete the stack:
 ```
-$ aws cloudformation delete-stack --stack-name ansiblehelloworld
+$ aws cloudformation delete-stack --stack-name demowebfarmA
 ```
 
 ## Build an environment stack for testing:

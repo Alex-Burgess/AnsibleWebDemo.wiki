@@ -28,6 +28,7 @@ NOTE 2: Need to think about whether the web content should be pulled from the re
     ```
     $ sudo -i -u ansible
     $ cd /app/applications
+    $ rm -Rf helloworld.com/*
     $ $ curl -L https://github.com/Alex-Burgess/AnsibleHelloWorld/tarball/poc-site-features | tar zx --wildcards "*/helloworld.com/*" --strip-components=1
     ```
 1. On test Ansible controller, run playbook to deploy changes to web servers:

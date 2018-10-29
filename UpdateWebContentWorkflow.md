@@ -34,6 +34,6 @@ NOTE 2: Need to think about whether the web content should be pulled from the re
 1. On test Ansible controller, run playbook to deploy changes to web servers:
     ```
     $ cd /app/ansible/AnsibleWebDeployment
-    $ ansible-playbook -i inventories/testing/TEST_hosts main.yml
+    $ ansible-playbook -i inventories/testing/helloworld.com_hosts main.yml
     ```
 1. Test load balancer url in browser: http://ansiblehelloworld-test-lb-1998216944.eu-west-1.elb.amazonaws.com/

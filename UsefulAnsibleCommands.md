@@ -1,12 +1,12 @@
 
 ### Build whole Environment
 ```
-$ ansible-playbook -i inventories/testing/TEST_hosts main.yml
+$ ansible-playbook -i inventories/testing/hosts main.yml
 ```
 
 ### Via sudo
 ```
-$ sudo -u ansible /home/ansible/.local/bin/ansible-playbook -i inventories/testing/TEST_hosts main.yml
+$ sudo -u ansible /home/ansible/.local/bin/ansible-playbook -i inventories/testing/hosts main.yml
 ```
 
 ### Test ping on servers of specified type

@@ -109,7 +109,7 @@ If either rds or elastic-cache inventory was required, the IAM instance profile 
 
 To run a ping command:
 ```
-$ ansible -i ec2.py -e 'ansible_ssh_user=apache' --ssh-common-args='-o StrictHostKeyChecking=no' -m ping tag_Name_HelloWorldWebserver
+$ ansible -i ec2.py -e 'ansible_ssh_user=apache' -m ping tag_Name_HelloWorldWebserver
 ```
 
 To run a command against multiple tags:
@@ -120,4 +120,51 @@ $ ansible -i ec2.py -e 'ansible_ssh_user=apache' -m ping "tag_Environment_test:&
 Or a second option:
 ```
 $ ansible -i ec2.py --limit "tag_Environment_test:&tag_Name_HelloWorldWebserver" -e 'ansible_ssh_user=apache' -m ping all
+```
+
+
+When using dynamic inventory with playbooks, there are more considerations though.
+
+Firstly the playbook host definition needs to be updated, e.g. to a set of tags:
+```
+---
+- hosts: tag_Environment_test:&tag_Name_HelloWorldWebserver
+  serial: "{{ rolling_update_var | default('1') }}"
+  become: yes
+  tasks:
+  ...
+```
+
+Next, we need to configure the group vars in alignment with the new dynamic method of grouping our hosts:
+```
+vi group_vars/tag_Environment_test.yml
+```
+Content:
+```
+---
+ansible_ssh_user: apache
+ansible_ssh_private_key_file: /home/ansible/.ssh/ansible_test
+```
+
+Then Command:
+```
+ansible-playbook -i dynamicInventories/ec2.py genericPlaybooks/restart.yml
+```
+
+To facilitate the use of dynamic inventory in this project, an option to provide a group name as an additional variable was made available in playbooks.  In practice you not naturally do this as you would be working with either static or dynamic.
+
+Playbook update:
+```
+---
+- hosts: "{{ dynamic_tag_var | default('webservers') }}"
+  serial: "{{ rolling_update_var | default('1') }}"
+  become: yes
+  tasks:
+  - name: Start Apache
+    service: name=httpd state=restarted
+```
+
+Command example:
+```
+ansible-playbook -i dynamicInventories/ec2.py genericPlaybooks/restart.yml -e 'dynamic_tag_var=tag_Environment_test:&tag_Name_HelloWorldWebserver'
 ```

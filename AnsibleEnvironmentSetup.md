@@ -11,7 +11,7 @@
     ```
 1. Get Webserver IPs and update inventory file(s):
     ```
-    $ aws ec2 describe-instances --query 'Reservations[*].Instances[*].PrivateIpAddress' --filters 'Name=tag:Environment,Values=test' 'Name=tag:Type,Values=Webserver' 'Name=tag:Application,Values=AnsibleWebDemo1' 'Name=instance-state-name,Values=running' --output text
+    $ aws ec2 describe-instances --query 'Reservations[*].Instances[*].{IP:PrivateIpAddress,AZ:Placement.AvailabilityZone}' --filters 'Name=tag:Environment,Values=test' 'Name=tag:Type,Values=Webserver' 'Name=tag:Application,Values=AnsibleWebDemo1' 'Name=instance-state-name,Values=running' --output text
 
     vi inventories/testing/helloworld.com_hosts
     ```
@@ -32,10 +32,10 @@
     $ cd /app/applications/
     $ curl -L https://github.com/Alex-Burgess/AnsibleHelloWorld/tarball/master | tar zx --wildcards "*/helloworld.com/*" --strip-components=1
     ```
-1. Build webserver environment:
+1. Build webserver environment.  Note, the playbook is configured to run on one instance at a time, so this has been overriden to 2 instances at a time:
     ```
     $ cd /app/ansible/AnsibleWebDeployment
-    $ ansible-playbook -i inventories/testing/helloworld.com_hosts main.yml
+    $ ansible-playbook -i inventories/testing/helloworld.com_hosts main.yml --extra-vars "rolling_update_var=2"
     ```
 1. The stack outputs a load balanced url for testing the httpd installation (e.g. http://demowebfarma-test-lb-1424222102.eu-west-1.elb.amazonaws.com/html/).  To retrieve this:
     ```
@@ -44,6 +44,9 @@
     ```
 
 ## Useful Information
+### Use Dynamic Inventory instead of Static inventory
+See [Dynamic Ansible Inventory](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/AnsibleInventory#dynamic-inventory) for more information.
+
 ### Describe Webserver Instances
 ```
 $ aws ec2 describe-instances --query 'Reservations[*].Instances[*].{PrivateIpAddress:PrivateIpAddress,  PublicIpAddress:PublicIpAddress, State:State.Name}' --filters 'Name=tag:Environment,Values=test' 'Name=tag:Type,Values=Webserver' 'Name=tag:Application,Values=AnsibleWebDemo1' 'Name=instance-state-name,Values=running'

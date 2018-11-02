@@ -13,7 +13,7 @@
     ```
     $ aws ec2 describe-instances --query 'Reservations[*].Instances[*].{IP:PrivateIpAddress,AZ:Placement.AvailabilityZone}' --filters 'Name=tag:Environment,Values=test' 'Name=tag:Type,Values=Webserver' 'Name=tag:Application,Values=AnsibleWebDemo1' 'Name=instance-state-name,Values=running' --output text
 
-    vi inventories/testing/helloworld.com_hosts
+    vi inventories/testing/webfarmA_hosts
     ```
 1. Basic test of configured servers:
     ```
@@ -30,12 +30,12 @@
 1. Copy the webserver content to AC:
     ```
     $ cd /app/applications/
-    $ curl -L https://github.com/Alex-Burgess/AnsibleHelloWorld/tarball/master | tar zx --wildcards "*/helloworld.com/*" --strip-components=1
+    $ curl -L https://github.com/Alex-Burgess/AnsibleHelloWorld/tarball/master | tar zx --wildcards "*/webfarmA/*" --strip-components=1
     ```
 1. Build webserver environment.  Note, the playbook is configured to run on one instance at a time, so this has been overriden to 2 instances at a time:
     ```
     $ cd /app/ansible/AnsibleWebDeployment
-    $ ansible-playbook -i inventories/testing/helloworld.com_hosts main.yml --extra-vars "rolling_update_var=2"
+    $ ansible-playbook -i inventories/testing/webfarmA_hosts main.yml --extra-vars "rolling_update_var=2"
     ```
 1. The stack outputs a load balanced url for testing the httpd installation (e.g. http://demowebfarma-test-lb-1424222102.eu-west-1.elb.amazonaws.com/html/).  To retrieve this:
     ```

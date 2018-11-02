@@ -1,11 +1,11 @@
 The cloudformation stack templates the building of the environment(s).  It allows for the POC environment to be torn down and rebuilt as required.  
 
 1. Update Params file.  The default is for the stack to build just the Test environment.
-  1. ImageID: Specify AMI for region
-  1. PurchaseOption: Specify Spot or OnDemand.
-  1. BuildProd, BuildStaging: Specify true or false.
-  1. \*AnsibleControllerDesiredCapacity: Specify number of Ansible controller instances.
-  1. \*WebserverDesiredCapacity: Specify number of webserver instances.
+   1. ImageID: Specify AMI for region
+   1. PurchaseOption: Specify Spot or OnDemand.
+   1. BuildProd, BuildStaging: Specify true or false.
+   1. \*AnsibleControllerDesiredCapacity: Specify number of Ansible controller instances.
+   1. \*WebserverDesiredCapacity: Specify number of webserver instances.
 1. Upload CloudFormation template to repo bucket (replace bucket with own bucket):
       ```
       $ cd AnsibleHelloWorld/cloudformation

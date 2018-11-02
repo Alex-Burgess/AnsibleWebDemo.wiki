@@ -5,11 +5,11 @@ Notes on how static inventory works:
     ```
     inventories/
       production/
-        helloworld.com_hosts
+        webfarmA_hosts
       staging/
-        helloworld.com_hosts
+        webfarmA_hosts
       testing/
-        helloworld.com_hosts
+        webfarmA_hosts
     ```
 1. The inventory file defines groups based on purpose and geography/location.  e.g.
     ```
@@ -37,7 +37,7 @@ Notes on how static inventory works:
     ```
 1. It is then possible to run a command on specific groups, e.g. just one AZ:
     ```
-    $ ansible-playbook -i inventories/testing/helloworld.com_hosts main.yml --limit eu-west-1a-webservers
+    $ ansible-playbook -i inventories/testing/webfarmA_hosts main.yml --limit eu-west-1a-webservers
     ```
 
 # Host / Group Vars
@@ -52,15 +52,15 @@ It's better practice to include the variables in a group_vars file.  A clear inv
 ```
 inventories/
   production/
-    helloworld.com_hosts
+    webfarmA_hosts
     group_vars/
       webservers.yml
   staging/
-    helloworld.com_hosts
+    webfarmA_hosts
     group_vars/
       webservers.yml
   testing/
-    helloworld.com_hosts
+    webfarmA_hosts
     group_vars/
       webservers.yml
 ```
@@ -83,7 +83,7 @@ The playbooks have been written to update 2 instances at a time.  This is define
 
 Note: The serial value must be global for the entire playbook, so it cannot be set in a group_vars file.  One method of setting the variable is to user `-e | --extra-vars` at the command line on play execution.  For example, to perform the restart.yml play one instance at a time:
 ```
-$ ansible-playbook -i inventories/testing/helloworld.com_hosts genericPlaybooks/restart.yml --extra-vars "rolling_update_var=1"
+$ ansible-playbook -i inventories/testing/webfarmA_hosts genericPlaybooks/restart.yml --extra-vars "rolling_update_var=1"
 ```
 
 # Dynamic Inventory

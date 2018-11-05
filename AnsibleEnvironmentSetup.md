@@ -27,11 +27,6 @@
     ```
     $ ansible webservers -m ping -e 'ansible_ssh_user=apache' --ssh-common-args='-o StrictHostKeyChecking=no'
     ```
-1. Copy the webserver content to AC:
-    ```
-    $ cd /app/applications/
-    $ curl -L https://github.com/Alex-Burgess/AnsibleHelloWorld/tarball/master | tar zx --wildcards "*/webfarmA/*" --strip-components=1
-    ```
 1. Build webserver environment.  Note, the playbook is configured to run on one instance at a time, so this has been overriden to 2 instances at a time:
     ```
     $ cd /app/ansible/AnsibleWebDeployment

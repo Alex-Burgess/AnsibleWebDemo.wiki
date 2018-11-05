@@ -22,18 +22,10 @@
     ```
     $ git push -u origin poc-site-features
     ```
-1. On Ansible controller, pull down changes:
-NOTE: This doesn't remove files that were deleted.
-NOTE 2: Need to think about whether the web content should be pulled from the repo by the playbook.  This would reduce manually copying files.
-    ```
-    $ sudo -i -u ansible
-    $ cd /app/applications
-    $ rm -Rf helloworld.com/*
-    $ $ curl -L https://github.com/Alex-Burgess/AnsibleHelloWorld/tarball/poc-site-features | tar zx --wildcards "*/helloworld.com/*" --strip-components=1
-    ```
 1. On test Ansible controller, run playbook to deploy changes to web servers:
     ```
+    $ sudo -i -u ansible
     $ cd /app/ansible/AnsibleWebDeployment
-    $ ansible-playbook -i inventories/testing/webfarmA_hosts main.yml
+    $ ansible-playbook -i inventories/testing/webfarmA_hosts main.yml -e "git_branch_var=poc-site-features"
     ```
 1. Test load balancer url in browser: http://ansiblehelloworld-test-lb-1998216944.eu-west-1.elb.amazonaws.com/

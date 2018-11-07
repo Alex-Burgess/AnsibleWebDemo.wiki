@@ -26,6 +26,6 @@
     ```
     $ sudo -i -u ansible
     $ cd /app/ansible/AnsibleWebDeployment
-    $ ansible-playbook -i inventories/testing/webfarmA_hosts main.yml -e "git_branch_var=poc-site-features"
+    $ ansible-playbook -i inventories/testing/webfarmA_hosts main.yml -e "git_branch=poc-site-features"
     ```
 1. Test load balancer url in browser: http://ansiblehelloworld-test-lb-1998216944.eu-west-1.elb.amazonaws.com/

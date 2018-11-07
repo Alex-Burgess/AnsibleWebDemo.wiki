@@ -32,10 +32,12 @@
     $ cd /app/ansible/AnsibleWebDeployment
     $ ansible-playbook -i inventories/testing/webfarmA_hosts main.yml --extra-vars "rolling_update_var=2"
     ```
-1. The stack outputs a load balanced url for testing the httpd installation (e.g. http://demowebfarma-test-lb-1424222102.eu-west-1.elb.amazonaws.com/html/).  To retrieve this:
+1. The stack outputs a load balanced url for testing the httpd installation. The loadbalancer has a number of listener rules based on the path of the application, e.g.
+    http://demowebfarma-test-lb-1424222102.eu-west-1.elb.amazonaws.com/
+    http://demowebfarma-test-lb-928829575.eu-west-1.elb.amazonaws.com/monitoring/
+    To retrieve this:
     ```
     $ aws cloudformation describe-stacks --stack-name demowebfarmA  --query 'Stacks[*].Outputs[?OutputKey==`TestStackLB`].OutputValue' --output text
-
     ```
 
 ## Useful Information

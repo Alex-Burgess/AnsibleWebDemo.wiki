@@ -14,9 +14,9 @@ The cloudformation stack templates the building of the environment(s).  It allow
 1. Create stack:
       ```
       $ aws cloudformation create-stack \
-       --stack-name demowebfarmA \
+       --stack-name anisbledemo \
        --template-url https://s3.amazonaws.com/ansible-hello-world/cloudformation/main.template \
-       --parameters file://main_params.json \
+       --parameters file://params_demo.json \
        --capabilities CAPABILITY_NAMED_IAM
       ```
 
@@ -24,18 +24,18 @@ The cloudformation stack templates the building of the environment(s).  It allow
 To update the stack:
 ```
 $ aws cloudformation update-stack \
- --stack-name demowebfarmA \
+ --stack-name anisbledemo \
  --template-url https://s3.amazonaws.com/ansible-hello-world/cloudformation/main.template \
- --parameters file://main_params.json \
+ --parameters file://params_demo.json \
  --capabilities CAPABILITY_NAMED_IAM
 ```      
 
-Note, the stack builds instances using instance userdata and metadata.  If you are unfamiliar with cfn help scripts and how this happens see the following walkthrough for a guide [Updating Stacks Walkthrough](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/updating.stacks.walkthrough.html  ).
+Note, the stack builds instances using instance userdata and metadata.  If you are unfamiliar with cfn helper scripts see the following walkthrough for a guide [Updating Stacks Walkthrough](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/updating.stacks.walkthrough.html).
 
 ## Delete Stack
 To delete the stack:
 ```
-$ aws cloudformation delete-stack --stack-name demowebfarmA
+$ aws cloudformation delete-stack --stack-name anisbledemo
 ```
 
 ## Build an environment stack for testing:

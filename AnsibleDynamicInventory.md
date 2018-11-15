@@ -102,7 +102,7 @@ The static file, simply referenced the webservers hosts:
 
 And executed with the relevant web apps inventory file:
 ```
-ansible-playbook -i inventories/testing/webfarmA_hosts site.yml
+ansible-playbook -i inventories/testing/webappA_hosts site.yml
 ```
 
 For the dynamic main playbook, I used j2 templating with extra vars specified at execution, to include the relevant variables files:
@@ -118,5 +118,5 @@ For the dynamic main playbook, I used j2 templating with extra vars specified at
 
 Execution:
 ```
-ansible-playbook -i ec2.py site_dynamic_test.yml -e "env=test webapp=webfarmA
+ansible-playbook -i ec2.py site_dynamic.yml -e "env=test webapp=webappA"
 ```

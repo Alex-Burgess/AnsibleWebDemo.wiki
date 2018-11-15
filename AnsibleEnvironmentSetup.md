@@ -13,7 +13,7 @@
     ```
     $ aws ec2 describe-instances --query 'Reservations[*].Instances[*].{IP:PrivateIpAddress,AZ:Placement.AvailabilityZone}' --filters 'Name=tag:Environment,Values=test' 'Name=tag:Type,Values=Webserver' 'Name=tag:Application,Values=AnsibleWebDemo' 'Name=instance-state-name,Values=running' --output text
 
-    vi inventories/testing/webfarmA_hosts
+    vi inventories/test/webfarmA_hosts
     ```
 1. Basic test of configured servers:
     ```
@@ -30,7 +30,7 @@
 1. Build webserver environment.  Note, the playbook is configured to run on one instance at a time, so this has been overriden to 2 instances at a time:
     ```
     $ cd /app/ansible/AnsibleWebDeployment
-    $ ansible-playbook -i inventories/testing/webfarmA_hosts site.yml -e "rolling_update_var=2"
+    $ ansible-playbook -i inventories/test/webfarmA_hosts site.yml -e "rolling_update_var=2"
     ```
 1. The stack outputs a load balanced url for testing the httpd installation. The loadbalancer has a number of listener rules based on the path of the application, e.g. http://anisbledemo-test-1277709092.eu-west-1.elb.amazonaws.com/, http://anisbledemo-test-1277709092.eu-west-1.elb.amazonaws.com/monitoring/. To retrieve this using the cli:
     ```

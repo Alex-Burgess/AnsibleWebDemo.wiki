@@ -1,23 +1,28 @@
 ## Introduction
-This project demonstrates the use of Ansible to build, operate and deploy webserver environments. Although the project makes use of AWS for its infrastructure, the project originates from a typical on-premise infrastructure environment, so the AWS infrastructure is deployed in reasonably similar fashion to this.
+This project demonstrates the use of Ansible to build, operate and deploy basic web applications. It originated from a typical on-premise requirement, so although using AWS, the first aim is to build the reference architecture as though it was a typical on-premise static infrastructure environment.  However, ephemeral infrastructure considerations, i.e. dynamic inventory, are looked at also.
 
-The projects aim is to implement various components with best practices to:
-- Provide a scalable webserver environment deployment design using Ansible
-- Prevent/reduce the risk of unintended playbook or command execution against the production environment
-- Provide control/audit of playbook execution in production
-
-With the goals in mind, the core design concepts are the following:
-1. *Environment segregation:* Separation of test, staging and production environments.  Ansible playbooks should be developed in a test environment and tested before execution against production)
-1. *Playbook structure:* A scalable and extensible design allowing the deployment of different webserver environments.
-1. *Deployment:* In this situation, we mean treating the deployment of the Ansible playbooks/project as a typical application, employing versioning and packaging best practices before deployment to production. Jenkins is likely to be employed. One consideration is to explore remove SSH access to production servers.
-1. *Access control:* The expectation is to review the use of Ansible Tower to provide control over playbook and command execution in staging/production environments.
+A key aim of the project is to use best practices throughout, including:
+1. *Infrastructure as code:* CloudFormation templates to automate deployment of environments.
+1. *Security practices:* SSH keys stored securely in Parameter Store.
+1. *Environment Segregation:* Separation of test, staging and production environments to reduce risk of unintended playbook or command execution against production environment.
+1. *Infrastructure Scalability:* Scalable web server infrastructure.
+1. *Playbook Re-usability:* Reusable playbooks, with a scalable and extensible design, allowing deployment of different web applications.
+1. *Access Control:* Control and audit of playbook execution in production.
+1. *Deployment pipeline:* Version control and package deployment of Ansible components to environments.
+1. *Zero-touch production deployment:* Removal of SSH access to production environment.
 
 ## Build steps
-1. Add keys to parameter store - [steps](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/AddKeysToParameterStore)
-1. Create cloudformation stack that builds vpc, sgs, iam and instances for ansible controllers and webservers - [Build Stack](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/BuildStack)
-1. Deploy ansible environment - [Deploy](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/AnsibleEnvironmentSetup)
-1. Operate webserver environment (Run playbooks):
-   1. [Useful Commands](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/UsefulAnsibleCommands)
-   1. [Ansible Inventory](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/AnsibleInventory)
-   1. [Update Ansible Components Workflow](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/UpdateAnsibleComponentsWorkflow)
-   1. [Update Web Content Workflow](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/UpdateWebContentWorkflow)
+* Step 1 - [Add keys to parameter store](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/Step-1:-Add-Keys-To-Parameter-Store)
+* Step 2 -  [Build Infrastructure Stack](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/Step-2:-Build-Stack)
+* Step 3 - [Use Ansible to deploy demo web application to test environment](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/Step-3:-Deploy-Demo-Web-App-To-Test)
+* Step 8 - [Deploy additional web application]()
+* Step 5 - [Perform an update to demo web application content]()
+* Step 6 - [Perform an update to the demo web application configuration]()
+* Step 4 - [Deploy demo web application to staging and production]()
+* Step 7 - [How to use Dynamic Inventory with Ansible]()
+* Step 9 - [Create a new site and deploy to existing web application]()
+* Step 10 - [Build and deploy a new web farm]()
+* Step 11 - [Deploy changes to Ansible playbooks]()
+
+???
+[Ansible Inventory](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/AnsibleInventory)

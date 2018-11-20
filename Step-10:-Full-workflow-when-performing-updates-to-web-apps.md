@@ -1,3 +1,6 @@
+Placeholder - describe how to create a branch, make changes, process to merge back into master. Include how changes get deployed to staging and production. Update once final pipeline is in place. 
+
+Initial notes on how to create a branch, etc.
 1. Create and checkout a new git branch on local machine:
     ```
     $ git checkout -b poc-site-features
@@ -29,3 +32,7 @@
     $ ansible-playbook -i inventories/testing/webappA_hosts main.yml -e "git_branch=poc-site-features"
     ```
 1. Test load balancer url in browser: http://ansiblehelloworld-test-lb-1998216944.eu-west-1.elb.amazonaws.com/
+
+
+
+**Next: [Step 11 - Deploy changes to Ansible playbooks](https://github.com/Alex-Burgess/AnsibleWebDemo/wiki/Step-11:-Deploy-changes-to-Ansible-playbooks)**

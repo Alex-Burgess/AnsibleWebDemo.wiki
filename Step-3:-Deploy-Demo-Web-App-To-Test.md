@@ -36,6 +36,5 @@ Now that the infrastructure is built, we need to copy the Ansible components to 
 
     http://ansiblewebdemo-test-1997520045.eu-west-1.elb.amazonaws.com
     ```
-    
 
-**Next: Step 4 - **
+**Next: [Step 4 - Make simple update to demo web application](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/Step-4:-Make-Simple-Demo-Web-Update)**

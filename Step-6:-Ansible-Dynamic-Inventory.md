@@ -120,3 +120,5 @@ Execution:
 ```
 ansible-playbook -i ec2.py site_dynamic.yml -e "env=test webapp=webappA"
 ```
+
+**Next: [Step 7 - Create and deploy new site using Ansible](https://github.com/Alex-Burgess/AnsibleHelloWorld/wiki/Step-7:-Create-and-deploy-new-site-using-Ansible)**

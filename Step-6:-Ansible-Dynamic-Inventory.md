@@ -1,17 +1,13 @@
 # Dynamic Inventory
-When working with cloud services, it is very likely that instances will be short lived and therefore maintaining static inventory files is laborious.  Dynamic inventory solves this problem.  Useful documentation on both [ansible](https://docs.ansible.com/ansible/latest/user_guide/intro_dynamic_inventory.html#example-aws-ec2-external-inventory-script) and [aws](https://aws.amazon.com/blogs/apn/getting-started-with-ansible-and-dynamic-amazon-ec2-inventory-management/) sites.
+When working with cloud services, it is very likely that instances will be short lived and therefore maintaining static inventory files is laborious.  Dynamic inventory solves this problem. There is useful documentation at both the [ansible](https://docs.ansible.com/ansible/latest/user_guide/intro_dynamic_inventory.html#example-aws-ec2-external-inventory-script) and [aws](https://aws.amazon.com/blogs/apn/getting-started-with-ansible-and-dynamic-amazon-ec2-inventory-management/) sites.
 
 ## Setup
-After creating the ec2.py and ec2.ini files and assuming you have the boto module installed and the awscli configured with access keys, you can run the script locally.  (Note, I exlicitly used python3 to execute the script to quickly overcome so local issues)
-
-```
-$ python3 ec2.py --list
-```
-
-When using the dynamic inventory script on an instance, it's best practice to use an IAM instance profile instead of access keys.  The instance profile for this project just allowed `ec2:Describe*` as I was only looking to get ec2 inventory and not more.  On the instance ec2.py can be run with the default python setup:
+If you followed the documentation above on a local machine, to create the ec2.py and ec2.ini files, install the boto module and configure the awscli with access keys, you can run the script.
 ```
 $ ec2.py --list
 ```
+
+When using the dynamic inventory script on an instance, it's best practice to use an IAM instance profile instead of access keys.  The CloudFormation stack creates a role, allowing `ec2:Describe*` as that is that is required for this projects purposes.
 
 The ec2.ini file contains the configuration for use with the ec2.py script.  For this project there were some useful updates:
 - Defined a region: `regions = eu-west-1`
@@ -20,12 +16,12 @@ The ec2.ini file contains the configuration for use with the ec2.py script.  For
 
 If either rds or elastic-cache inventory was required, the IAM instance profile would need to allow actions for these services.
 
+## Basic Commands
 To run a ping command:
 ```
 $ ansible -i ec2.py -e 'ansible_ssh_user=apache' -m ping tag_Type_Webserver
 ```
 
-## Further Commands
 To run a command against multiple tags:
 ```
 $ ansible -i ec2.py -e 'ansible_ssh_user=apache' -m ping "tag_Environment_test:&tag_Type_Webserver"
@@ -67,7 +63,7 @@ ansible-playbook -i ec2.py myplay.yml
 ```
 
 ## Accommodating Dynamic Inventory and Static Inventory in the same Play
-To facilitate the use of dynamic inventory in addition to static inventory, an option to provide a group name as an additional variable was made available in playbooks.  In practice you not naturally do this as you would be working with either static or dynamic.
+To facilitate the use of dynamic inventory in addition to static inventory, an option to provide a group name as an additional variable was made available in playbooks.  In practice you might not naturally do this as you would be working with either a fairly static infrastructure or a cloud based infrastructure.
 
 Playbook update:
 ```

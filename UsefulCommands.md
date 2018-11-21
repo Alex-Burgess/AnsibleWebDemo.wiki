@@ -29,6 +29,22 @@ $ ansible webservers -a "hostname"
 $ ansible webservers -a "id" --become --become-user=root
 ```
 
+### Dynamic inventory
+Basic ping:
+```
+$ ansible -i ec2.py -e 'ansible_ssh_user=apache' -m ping tag_Type_Webserver
+```
+
+To run a command against multiple tags:
+```
+$ ansible -i ec2.py -e 'ansible_ssh_user=apache' -m ping "tag_Environment_test:&tag_Type_Webserver"
+```
+
+Or, a second option:
+```
+$ ansible -i ec2.py --limit "tag_Environment_test:&tag_Type_Webserver" -e 'ansible_ssh_user=apache' -m ping all
+```
+
 ### Get Ansible Controller IPs
 ```
 $ aws ec2 describe-instances --query 'Reservations[*].Instances[*].{PrivateIpAddress:PrivateIpAddress,  PublicIpAddress:PublicIpAddress, State:State.Name}' --filters 'Name=instance-state-name,Values=running' 'Name=tag:Type,Values=AnsibleController' 'Name=tag:Environment,Values=test' 'Name=tag:Application,Values=AnsibleDemo'

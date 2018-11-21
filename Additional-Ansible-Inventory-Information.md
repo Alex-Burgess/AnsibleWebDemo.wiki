@@ -91,7 +91,7 @@ The playbooks have been written to update 2 instances at a time.  This is define
 ```
 ---
 - hosts: webservers
-  serial: "{{ rolling_update_var | default('1') }}"
+  serial: "{{ rolling_update_var | default('2') }}"
   ... etc
 ```
 

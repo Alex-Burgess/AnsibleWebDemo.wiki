@@ -5,6 +5,10 @@ The CloudFormation stack templates the building of the infrastructure for this d
 
 Build the Base Stack and a Webservers stack for just the test environment of a demo web application.
 
+1. Checkout the git repository:
+    ```
+    git clone git@github.com:Alex-Burgess/AnsibleWebDemo.git
+    ```
 1. Upload CloudFormation template to repo bucket (Note - update bucket name):
     ```
     $ cd AnsibleHelloWorld/cloudformation

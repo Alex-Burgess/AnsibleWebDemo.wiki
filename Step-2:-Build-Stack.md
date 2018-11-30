@@ -12,7 +12,7 @@ Build the Base Stack and a Webservers stack for just the test environment of a d
 1. Upload CloudFormation template to repo bucket (Note - update bucket name):
     ```
     $ cd AnsibleHelloWorld/cloudformation
-    $ aws s3 cp . s3://ansible-hello-world/cloudformation/ --recursive --include “*.template”
+    $ aws s3 sync . s3://ansible-hello-world/cloudformation/ --delete
     ```
 1. Create base stack using default input params in the params_base.json file:
     ```
